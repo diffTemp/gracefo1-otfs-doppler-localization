@@ -1,0 +1,7 @@
+{
+  "profile": "open_los",
+  "noise_model": "reference_snr",
+  "reference_range_m": 1000000,
+  "reference_snr_db": 30,
+  "extra_loss_db": 0
+}

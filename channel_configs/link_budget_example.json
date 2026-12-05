@@ -1,0 +1,10 @@
+{
+  "profile": "open_los",
+  "noise_model": "link_budget",
+  "reference_range_m": 1000000,
+  "eirp_dbw": 60,
+  "receive_gain_dbi": 0,
+  "noise_figure_db": 7,
+  "antenna_temperature_k": 290,
+  "extra_loss_db": 0
+}

@@ -1,0 +1,87 @@
+{
+  "pass_start_utc": "2024-01-01T06:34:06.973199+00:00",
+  "tle_source_url": "https://www.space-track.org/basicspacedata/query/class/gp_history/NORAD_CAT_ID/43476/EPOCH/2023-12-28--2024-01-02/orderby/EPOCH/format/json",
+  "history_sha256": "6cb45667e1da1bb57a3d130deb819cae69eaea07fff47baea71284fe098b3f20",
+  "nodes": {
+    "A": {
+      "tle": {
+        "file": "A_43476.tle",
+        "epoch_utc": "2024-01-01T03:22:40.010304Z",
+        "creation_utc": "2024-01-01T06:26:18Z",
+        "GP_ID": "245995308",
+        "age_h": 3.1908230263888893,
+        "creation_age_h": 0.13027033305555555,
+        "sha256": "0ffd0638bf4e7cf2e36505fc53873e7e52b7c7985c718e48b78fe829da9eacb1"
+      },
+      "cpf": {
+        "file": "gracefo1_cpf_240101_00101.gfz",
+        "url": "https://edc.dgfi.tum.de/pub/slr/cpf_predicts_v2/2024/gracefo1/gracefo1_cpf_240101_00101.gfz",
+        "issue_hour_utc": "2024-01-01T05:00:00+00:00",
+        "archive_modified_utc": "2024-01-01T05:21:56+00:00",
+        "age_h": 1.568603666388889,
+        "archive_age_h": 1.2030481108333333,
+        "sha256": "f94e67447757bb3d139bad46b59abab9073c9884611bb79959b4c8dc50b48937"
+      }
+    },
+    "B": {
+      "tle": {
+        "file": "B_43476.tle",
+        "epoch_utc": "2023-12-31T22:39:41.878944Z",
+        "creation_utc": "2024-01-01T02:25:52Z",
+        "GP_ID": "245983417",
+        "age_h": 7.906970626388889,
+        "creation_age_h": 4.1374925552777775,
+        "sha256": "218848563cf623011b2f6db84162d9b3bab8f33dfc48b0c705ec57356bf402bc"
+      },
+      "cpf": {
+        "file": "gracefo1_cpf_231231_36504.gfz",
+        "url": "https://edc.dgfi.tum.de/pub/slr/cpf_predicts_v2/2023/gracefo1/gracefo1_cpf_231231_36504.gfz",
+        "issue_hour_utc": "2023-12-31T22:00:00+00:00",
+        "archive_modified_utc": "2023-12-31T23:06:23+00:00",
+        "age_h": 8.568603666388888,
+        "archive_age_h": 7.4622147775,
+        "sha256": "1362ab97430ab4a6510112c94727014a9e603f8acef60d621a077f9d2998ca1d"
+      }
+    },
+    "C": {
+      "tle": {
+        "file": "C_43476.tle",
+        "epoch_utc": "2023-12-31T02:13:29.802720Z",
+        "creation_utc": "2023-12-31T06:26:17Z",
+        "GP_ID": "245948511",
+        "age_h": 28.343658466388888,
+        "creation_age_h": 24.130548110833335,
+        "sha256": "983afe24b91eeba0183e9fad603d9c35596bd0ad84424e093661f5be7face55c"
+      },
+      "cpf": {
+        "file": "gracefo1_cpf_231231_36501.gfz",
+        "url": "https://edc.dgfi.tum.de/pub/slr/cpf_predicts_v2/2023/gracefo1/gracefo1_cpf_231231_36501.gfz",
+        "issue_hour_utc": "2023-12-31T04:00:00+00:00",
+        "archive_modified_utc": "2023-12-31T04:21:54+00:00",
+        "age_h": 26.56860366638889,
+        "archive_age_h": 26.20360366638889,
+        "sha256": "cecf2fdbcbc4b7e9552a0ed49d8caac16526252c0b9ff2a5d1bf87ef9a4922d9"
+      }
+    },
+    "D": {
+      "tle": {
+        "file": "D_43476.tle",
+        "epoch_utc": "2023-12-29T21:55:40.228320Z",
+        "creation_utc": "2023-12-30T03:24:58Z",
+        "GP_ID": "245860113",
+        "age_h": 56.64076246638889,
+        "creation_age_h": 51.152492555277774,
+        "sha256": "c134a5553f67e7e2505d5b6ee3acf626b25a7600651e8193e81b7a719c3b40c1"
+      },
+      "cpf": {
+        "file": "gracefo1_cpf_231230_36401.gfz",
+        "url": "https://edc.dgfi.tum.de/pub/slr/cpf_predicts_v2/2023/gracefo1/gracefo1_cpf_231230_36401.gfz",
+        "issue_hour_utc": "2023-12-30T02:00:00+00:00",
+        "archive_modified_utc": "2023-12-30T03:06:21+00:00",
+        "age_h": 52.56860366638889,
+        "archive_age_h": 51.46277033305556,
+        "sha256": "8186b08ac8d724f5e714944f2b96578cb2b2a298cc9f365d2621e9660271aef7"
+      }
+    }
+  }
+}

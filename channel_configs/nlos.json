@@ -1,0 +1,12 @@
+{
+  "profile": "nlos",
+  "environment": "urban",
+  "delay_spread_s": 1e-7,
+  "reference_range_m": 1000000,
+  "reference_snr_db": 30,
+  "noise_model": "reference_snr",
+  "local_doppler_hz": 0,
+  "shadow_correlation_s": 10,
+  "shadow_grid_s": 0.2,
+  "seed": 20261118
+}

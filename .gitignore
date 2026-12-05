@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+backups/
+*.tar.gz
+*.tgz
+*.zip
+*.log
+results_ntn/**/frames_cache/
+results_ntn/**/dense_cache/
+*.json.gz
