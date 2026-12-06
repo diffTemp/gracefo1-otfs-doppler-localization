@@ -10,3 +10,5 @@ backups/
 results_ntn/**/frames_cache/
 results_ntn/**/dense_cache/
 *.json.gz
+results_ntn/**/pass_cache/
+results_ntn/**/cache/
