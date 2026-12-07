@@ -1,5 +1,26 @@
 # 更新日志（CHANGELOG）
 
+## [2026-12-07] — CPF 预报星历 vs 精密定轨（POD）误差对定位影响及定位下界研究
+
+本次更新在不修改任何既有核心仿真文件的前提下，新增独立星历误差下界实验模块（Suite 4：4 个 Python 脚本、1 份数据驱动中文报告、3 张 300 DPI 中文结果图及 `summary.json`），基于 8 次真实 GRACE-FO-1 武汉过境数据对比精密轨道 `POD` 与 4 档时效公开预报星历 `CPF-A/B/C/D`，严格定量刻画了单星 OTFS 定位的理论下界与误差预算结构。
+
+- **新增代码**：
+  - `ephemeris_lower_bound.py`：实现真轨道 RTN 误差分解（`compute_orbit_rtn_errors`）、无噪观测生成（`generate_noiseless_observations`）、复用既有稀疏 FGO 雅可比矩阵的高斯-马尔可夫解析下界推导（`analytical_ephemeris_perturbation_bound`），以及多星历共用 IQ 的线性同步预计算接收机（`simulate_iq_epoch_multi_orbit`）。
+  - `test_ephemeris_lower_bound.py`：5 项单元测试（连同 `test_cpf_stress.py` 共 **18/18 通过**），验证 RTN 正交性、无噪 `POD_clean` 零误差下界、比例缩放 CPF 单调性、解析与实测 FGO 偏差 `< 5%` 以及多星历接收机冒烟测试。
+  - `run_ephemeris_lower_bound.py` / `generate_ephemeris_lower_bound_report.py`：`WORKERS = 24` 高并发运行 `E1`（RTN 轨道误差）、`E2A/E2B`（440 条无噪误差预算与钟差×星历相图）、`E3`（512 组 RTN 灵敏度与 32 组真实 CPF 解析验证）及 `E4`（TCXO 56,800 条 + OCXO 22,720 条端到端 IQ 与 896 条 FGO 轨迹，总耗时 `1681.3 s`），并 100% 数据驱动生成中文图表与报告。
+- **核心结论**：
+  - **E1（真实 CPF 轨道误差结构）**：轨道误差高度集中在沿迹方向（`T` 轴占比 `93.3%–99.7%`）；3D 中位数误差随预报时效非线性膨胀：`CPF-A`（`1.6–3.7 h`）`6.59 m`、`CPF-B`（`7.8–10.7 h`）`104.75 m`、`CPF-C`（`26.6–33.7 h`）`2338.50 m`、`CPF-D`（`50.8–60.0 h`）`6634.43 m`。
+  - **E2A/E2B（确定性定位下界与基线 `~230–240 m` 平台根因）**：理想无噪 `POD_clean = 0.00 m`，纯大气残差 `POD_atm = 2.48 m`（末历元）/ `4.74 m`（全过境），**纯新鲜预报星历 `CPF_A_clean` 的硬定位下界为 `6.87 m`（末历元，范围 `0.50–48.99 m`）/ `8.97 m`（全过境）**，`CPF_A_atm = 7.15 / 10.85 m`。关键发现：既有基线 `~230–240 m` 平台并非由新鲜 `CPF-A` 引起，而是由消费级 TCXO（`2e-10`）时钟随机游走主导——即便换用零误差 `POD`，TCXO 无噪下界仍高达 `230.42 m`（全过境）/ `162.38 m`（末历元），`CPF-A` 仅叠加 `+7.68 / +5.90 m`。当晶振升级至 OCXO（`2e-11`）或铷钟（`2e-12`）时，`POD` 末历元下界骤降至 `15.02 / 4.53 m`，`CPF-A`（`7.15–22.70 m`）显现为不可约星历下界；反之若星历老化至 `CPF-B/C/D`，星历误差反超 TCXO（全过境 `348.1 / 2589.6 / 6626.2 m`）。此外，关闭 `25 m` DEM 约束会使 `CPF_A_atm+clk` 可用率从 `79.1%` 跌至 `33.6%`、误差飙升至 `1421.2 m`。
+  - **E3（RTN 灵敏度与解析下界验证）**：在 `25 m` DEM 约束下，单轴误差放大因子（EAF）为 `R = 0.760`、`T = 0.929`、`N = 0.919`；解析高斯-马尔可夫下界与 32 组真实 CPF 无噪 FGO 实测的中位相对误差为 **`0.00%`**（最大 `0.89%`），证实星历误差按统一线性系数 `0.928 m/m` 传递至水平定位。
+  - **E4（端到端 IQ + FGO 收敛与物理层不变性）**：`+15 dB` 下 TCXO 与 OCXO 端到端 IQ+FGO 结果均在 `< 2%` 内精确收敛至对应无噪理论下界（OCXO `TDL-C +15 dB`：`POD 23.29 m` vs `CPF-A 34.46 m` vs `CPF-B 129.67 m` vs `CPF-C 2533.67 m`）；物理层接收机在 `±3507 Hz` DD 保护带内对 `POD..CPF-B` 完全不变（`TDL-D +15 dB`：`90.9%` 可用率、`4.02 Hz`、`7.84 cm`），仅 `CPF-D` 极端偏移在高仰角可能冲出保护带导致多普勒 RMSE 升至 `7.44 Hz`。
+- **报告与图表**：
+  - [`results_ntn/ephemeris_lower_bound/ephemeris_lower_bound_report_zh.md`](results_ntn/ephemeris_lower_bound/ephemeris_lower_bound_report_zh.md)
+  - [`results_ntn/ephemeris_lower_bound/figures_zh/fig_eph1_orbit_error_rtn_zh.png`](results_ntn/ephemeris_lower_bound/figures_zh/fig_eph1_orbit_error_rtn_zh.png)
+  - [`results_ntn/ephemeris_lower_bound/figures_zh/fig_eph2_lower_bound_budget_zh.png`](results_ntn/ephemeris_lower_bound/figures_zh/fig_eph2_lower_bound_budget_zh.png)
+  - [`results_ntn/ephemeris_lower_bound/figures_zh/fig_eph3_e2e_iq_convergence_zh.png`](results_ntn/ephemeris_lower_bound/figures_zh/fig_eph3_e2e_iq_convergence_zh.png)
+
+---
+
 ## [2026-12-06] — 连续 $K$ 帧 OTFS 突发封装消融与 $K \in \{1, 4, 8, 16, 32\}$ 选型完整论证
 
 本次更新在不修改任何既有核心仿真文件（`cpf_stress_iq.py`、`dd_pilot_ranging.py`、`run_fine_sweep.py`、`results_ntn/fine_sweep_1db_5s/`）的前提下，新增三套独立物理层与端到端消融实验模块（共 11 个 Python 脚本、3 份数据驱动中文报告、6 张 300 DPI 中文结果图及对应 `summary.json`）。所有接收端算法均严格保持**零真值泄漏**（仅输入公开 CPF 星历与接收 IQ）。
